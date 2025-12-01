@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Specification </title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+            background: #f4f4f4;
+        }
+
+        img {
+            width: 300px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(3px);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        .modal-content {
+            background: #fff;
+            width: 90%;
+            max-width: 650px;
+            padding: 25px;
+            border-radius: 12px;
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            from {transform: scale(0.8);}
+            to {transform: scale(1);}
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 26px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        ul {
+            line-height: 1.7;
+        }
+
+        .price-tag {
+            background: #222;
+            color: #fff;
+            padding: 10px 20px;
+            display: inline-block;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>Porduct Specification</h1>
+    <p>Click  below to view full product details.</p>
+
+    <!-- Product Image -->
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWFeT7zRYMBDHePUkg0eT7Kw27UQUhorFJBg&s" alt="Product" onclick="openModal()">
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+
+            <h2>Porsche 911 Turbo</h2>
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWFeT7zRYMBDHePUkg0eT7Kw27UQUhorFJBg&s" width="230" style="border-radius: 8px; margin-bottom: 15px;">
+
+            <h3>Engine Details</h3>
+            <ul>
+                <li><strong>Engine Type:</strong> 4-Stroke, Liquid-Cooled</li>
+                <li><strong>Displacement:</strong> 3591 cc</li>
+                <li><strong>Max Power:</strong> 641 HP @ 9000 rpm</li>
+                <li><strong>Max Torque:</strong> 800 Nm @ 8500 rpm</li>
+                <li><strong>Fuel Type:</strong> Petrol</li>
+                <li><strong>Transmission:</strong> PDK Porsche Doppelkupplung </li>
+            </ul>
+
+            <h3>Other Specifications</h3>
+            <ul>
+                <li><strong>Body Type:</strong> Coupe Targa </li>
+                <li><strong>Frame:</strong> PSM Sports Chasis </li>
+                <li><strong>Suspension:</strong> Porsche Active Suspension Management PASM </li>
+                <li><strong>Brakes:</strong>Cross Drilled Brake Disc</li>
+                <li><strong>Weight:</strong> 1520 kg</li>
+                <li><strong>Fuel Tank Capacity:</strong> 64 liters</li>
+            </ul>
+
+            <h3>Price Bracket</h3>
+            <div class="price-tag">
+                $1.2 - $5.78 core (Ex-Showroom)
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById("productModal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("productModal").style.display = "none";
+        }
+
+        // Close modal when clicking outside the content
+        window.onclick = function(event) {
+            const modal = document.getElementById("productModal");
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
